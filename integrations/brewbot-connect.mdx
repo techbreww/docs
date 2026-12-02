@@ -1,0 +1,53 @@
+---
+title: "BrewBot Connect"
+description: "Send your TikTok LIVE gifts, chat, likes, and follows to PC games built for TikFinity."
+icon: "plug"
+---
+
+import PremiumNote from '/snippets/premium-note.mdx';
+
+<PremiumNote />
+
+BrewBot Connect is a small Windows app that brings your TikTok LIVE into PC games and tools built for TikFinity, such as the PlayShift launcher. BrewBot watches your LIVE and the app passes its events to the game on your computer, so you don't need TikFinity running.
+
+{/* TODO: Add screenshot of the BrewBot Connect window */}
+
+## What you need
+
+- Windows 10 or 11 (64-bit)
+- A paid BrewBot plan for your server
+- Your TikTok account in your server's [TikTok Chat Monitor](/features/live-monitor) watch list
+- Permission to manage the server, to approve the app
+
+## Install and sign in
+
+1. Go to [brewbot.gg/connect](https://brewbot.gg/connect) and select **Download for Windows**. You can also find the download in your server's **Integrations** page under **BrewBot Connect**.
+2. Run the installer. Windows may show a SmartScreen warning for the new app; select **More info**, then **Run anyway**.
+3. In BrewBot Connect, select **Sign in**. Your browser opens BrewBot and shows a code.
+4. Check that the code matches the one in the app, choose your server and TikTok account, and select **Approve**.
+
+The app finishes signing in on its own. It starts with Windows and stays in the system tray, so games can connect whenever you go LIVE. Turn off **Start with Windows** in the app if you'd rather start it yourself.
+
+## Connect your game
+
+1. Close TikFinity. BrewBot Connect uses the same connection on your computer, so only one of them can run at a time. If TikFinity is still open, the app tells you.
+2. Open your game or launcher and find its TikFinity connection, usually in its settings or connection screen. Choose **TikFinity** (sometimes listed as the TikFinity Event API) and connect. Most games find it on their own. If yours asks for an address, enter `ws://localhost:21213`.
+3. Go LIVE. Gifts, chat, likes, follows, shares, and subscriptions reach the game, and the app shows the last event it sent.
+
+The app shows whether it's connected to BrewBot, whether you're LIVE, and how many games are connected. Events from before the app connected are not replayed.
+
+<Note>
+  Gift streaks arrive once, when the streak ends, with the full count.
+</Note>
+
+## Keys
+
+Signing in creates a key for the app. Server managers can see every key in **Integrations > BrewBot Connect**, including when it was last used, and revoke a key to sign that computer out. **Create a key for another tool** makes a key you can paste into another tool that supports BrewBot Connect, or into the app's **Use a key from the dashboard instead** option. A key is shown once.
+
+If your server's plan ends or the TikTok account is removed from the watch list, the app stops sending events and says what to fix. It reconnects on its own once it's fixed.
+
+## Updates
+
+BrewBot Connect updates itself. When a new version is ready, select **Restart to update** in the app.
+
+BrewBot Connect is not affiliated with TikTok, TikFinity, or any game or launcher it works with.

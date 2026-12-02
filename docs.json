@@ -114,6 +114,7 @@
               "features/custom-bot",
               "integrations/platform-connections",
               "integrations/govee",
+              "integrations/brewbot-connect",
               "integrations/stream-deck",
               "features/permissions",
               "integrations/api-logs",
