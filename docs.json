@@ -7,7 +7,10 @@
     "light": "#7289DA",
     "dark": "#4752C4"
   },
-  "favicon": "/favicon.svg",
+  "favicon": {
+    "light": "/images/AppIcon.png",
+    "dark": "/images/AppIcon.png"
+  },
   "navigation": {
     "tabs": [
       {
@@ -169,8 +172,8 @@
     }
   },
   "logo": {
-    "light": "/logo/docs-logo.png",
-    "dark": "/logo/docs-logo.png"
+    "light": "/images/AppIcon.png",
+    "dark": "/images/AppIcon.png"
   },
   "navbar": {
     "links": [
