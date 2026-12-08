@@ -1,0 +1,111 @@
+---
+title: "Triggers"
+sidebarTitle: "Triggers"
+description: "Play uploaded videos on an invisible OBS overlay when TikTok LIVE gifts, Heart Mes, joins, shares, or chat events fire."
+icon: "bolt"
+---
+
+import PremiumNote from '/snippets/premium-note.mdx';
+
+<PremiumNote />
+
+Triggers plays uploaded video clips on an invisible OBS browser source whenever matching TikTok LIVE events happen on your stream. Open **Live Tools > Triggers** in the [dashboard](https://brewbot.gg).
+
+Triggers requires premium and works on personal and team servers. On team servers, members need [Speed Dating access](/getting-started/teams#feature-permissions).
+
+{/* TODO: Add screenshot of Triggers UI */}
+
+## Set up Triggers
+
+1. Add your TikTok account to [TikTok Chat Monitor](/features/live-monitor).
+2. Open **Live Tools > Triggers**.
+3. Under **Live connection**, choose your account in **TikTok live source** and turn on **Enable live triggers**.
+4. Under **Video library**, select **Upload video** and pick an MP4, WebM, or MOV clip.
+5. Under **Trigger rules**, select **New trigger**, choose the TikTok LIVE event and uploaded video, then select **Create trigger**.
+6. Under **Invisible OBS overlay**, copy the **Browser source URL** and add it to OBS as a **Browser** source.
+7. Select **Test** on a trigger rule to confirm the video plays in OBS.
+
+<Note>
+  Triggers shares the same TikTok LIVE connection as [TikTok Chat TTS](/features/tts), [Gift Sounds](/features/gift-sounds), and [TikTok Chat Monitor](/features/live-monitor). Keeping both overlays open in OBS does not open a second TikTok connection.
+</Note>
+
+## Built-in TikTok LIVE events
+
+You can create up to 50 trigger rules per server using any of the 11 built-in events:
+
+| Event | When it fires | Options |
+| --- | --- | --- |
+| **Specific TikTok Gift** | A viewer sends a specific gift from the TikTok catalog. | Gift picker, **Minimum count**, **Repeat per gift** |
+| **Any Gift (by Coin Value)** | A viewer sends any single gift worth at least your coin threshold. | **Minimum coins**, **Repeat per gift** |
+| **Heart Me** | A viewer sends a Heart Me gift to the host. | **Repeat per gift** |
+| **Viewer Joins LIVE** | A viewer enters your TikTok LIVE. | Default 15-second cooldown |
+| **New Follower** | A viewer follows you during the LIVE. | — |
+| **LIVE Shared** | A viewer shares your LIVE. | — |
+| **LIVE Reposted** | A viewer reposts your LIVE. | — |
+| **New Subscriber / Super Fan** | A viewer subscribes or becomes a Super Fan. | — |
+| **Likes Burst** | A viewer sends a burst of likes meeting your threshold. | **Minimum likes**, default 10-second cooldown |
+| **Chat Keyword or Command** | A viewer types a matching word, phrase, or `!command` in chat. | **Match text**, **Contains / Exact / Starts with** mode |
+| **Sticker / Emote** | A viewer sends a TikTok sticker or emote. | Default 5-second cooldown |
+
+Gifts explicitly addressed to a guest on your LIVE are skipped.
+
+### Limit a trigger to a specific viewer
+
+Every trigger rule has an optional **Specific TikTok user (optional)** field.
+
+- Leave it blank so any viewer can trigger the video.
+- Enter a TikTok `@username` (the viewer's handle, not their display name) to fire the rule only when that specific viewer sends the gift, Heart Me, join, chat message, or other event.
+
+Rules scoped to one viewer show an **Only @username** badge on their card.
+
+### Playback options
+
+Configure how each rule plays inside the trigger editor:
+
+- **Volume**: set playback volume from `0%` to `100%` per rule.
+- **Cooldown (seconds)**: wait between `0` and `3600` seconds before the same rule can fire again.
+- **Video fit in OBS source**: choose **Fit (no crop)** to keep the whole video inside the source bounds, or **Fill frame** to fill the entire frame.
+- **Repeat per gift**: available for gift and Heart Me rules when cooldown is `0`; plays once per gift in a combo (capped per burst) instead of once per send.
+
+When multiple triggers fire close together, the overlay queues them automatically (up to 25 pending clips) and plays them one after another so videos never overlap.
+
+## Video library
+
+Upload clips directly in the **Video library** panel. BrewBot verifies each video in your browser and on the server before saving it to your server's private storage.
+
+| Limit | Supported value |
+| --- | --- |
+| File formats | MP4, WebM, or MOV |
+| File size | Up to 50 MB per video |
+| Library count | Up to 25 videos per server |
+| Total storage | Up to 500 MB per server |
+
+Select **Preview** on any uploaded video to check playback in the dashboard before attaching it to a rule.
+
+<Warning>
+  Deleting a video from **Video library** removes it from every trigger rule that uses it and pauses those rules. Upload a replacement clip, attach it, and re-enable each rule if you want it to fire again.
+</Warning>
+
+## Invisible OBS overlay
+
+The Triggers overlay stays completely transparent whenever no clip is playing, so you do not need a chroma key or green screen.
+
+1. In OBS, add a **Browser** source and paste the **Browser source URL** from **Live Tools > Triggers**.
+2. Set **Width** to `1080` and **Height** to `1920` for vertical, TikTok-style videos (or `1920` × `1080` for landscape videos), then position and scale the source on your canvas.
+3. Enable **Control audio via OBS** if you want to adjust trigger video volume in the OBS Audio Mixer.
+4. Use **Open overlay** to preview the overlay in a browser tab, or click **Test** on any rule to send a test clip directly to connected OBS sources. Test buttons work even while **Enable live triggers** is turned off.
+
+<Tip>
+  Treat the overlay URL like a password. If you accidentally share it on stream, select **Reset URL** and **Confirm reset** to disconnect the old link immediately and generate a new one, then paste the new URL into OBS.
+</Tip>
+
+## Troubleshooting
+
+| Symptom | Check |
+| --- | --- |
+| No video plays after a live event | Confirm **Enable live triggers** is on, an active channel is selected in **TikTok live source**, the rule is enabled, and the OBS browser source is open. |
+| **Test** reports no overlay connected | Paste the current **Browser source URL** into an OBS Browser source (or select **Open overlay**) and wait a couple of seconds for it to connect. |
+| Status shows **Channel unavailable** | The saved TikTok channel was disabled or removed in [TikTok Chat Monitor](/features/live-monitor). Re-enable it or pick another channel. |
+| Upload rejected | Export an H.264/AAC MP4, WebM, or MOV playable in Chromium, and keep the file at or under 50 MB. Renaming another format does not convert it. |
+| Video plays muted in a browser tab | Normal browser tabs block unmuted autoplay before a click, so the overlay falls back to muted playback instead of stalling. OBS Browser Sources play audio normally. |
+| Old overlay stopped responding | **Reset URL** was used. Copy the new **Browser source URL** into OBS. |
